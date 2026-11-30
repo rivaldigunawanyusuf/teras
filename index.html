@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TERAS | Total Effluent Recycling &amp; Aqua-Loop System</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+<script type="module" src="sim.js"></script>
+</head>
+<body>
+
+<section id="login-view" class="login-view" aria-labelledby="login-heading">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-logo-row">
+        <span class="login-wordmark">TERAS</span>
+        <span class="login-edition">Platform Demo Kawasan</span>
+      </div>
+      <h1 id="login-heading">Total Effluent Recycling &amp; Aqua-Loop System</h1>
+      <p class="login-tagline">Platform keandalan mesin STP komunal, pemeliharaan digital berbasis QR, dan kepatuhan baku mutu air daur ulang untuk kawasan hunian berkelanjutan.</p>
+
+      <ul class="login-pillars">
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <div><strong>Condition Monitoring</strong><span>Telemetri real-time blower STP, pompa booster, tekanan filter RO, dan level tangki.</span></div>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <div><strong>Digital Maintenance</strong><span>Tiket kerja otomatis, jadwal backwash filter, scan QR aset, dan bukti foto lapangan.</span></div>
+        </li>
+        <li>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          <div><strong>Compliance Support</strong><span>Arsip uji lab Permen LH/BPLH No. 11 Tahun 2025 serta kalkulator konservasi air SNI.</span></div>
+        </li>
+      </ul>
+
+      <p class="login-foot">Tim MauDapatRumah · Klaster Percontohan Griya Harmoni - Blok A &amp; B</p>
+    </div>
+
+    <div class="login-panel">
+      <div class="login-panel-head">
+        <h2>Masuk untuk Menguji Sistem TERAS</h2>
+        <p>Kredensial dan akun peran demo telah diisi otomatis agar Dewan Juri maupun penguji dapat langsung mencoba seluruh fitur CRUD tanpa mendaftar.</p>
+      </div>
+
+      <div class="role-presets" role="group" aria-label="Pilih peran demo cepat">
+        <button type="button" class="role-chip" data-role-preset="pengelola" aria-pressed="true">
+          <span class="rc-top"><strong>Pengelola Kawasan</strong><span class="rc-dot" aria-hidden="true"></span></span>
+          <small>CRUD Aset, Tiket, 3D/PFD, &amp; Uji Lab</small>
+        </button>
+        <button type="button" class="role-chip" data-role-preset="teknisi" aria-pressed="false">
+          <span class="rc-top"><strong>Teknisi Lapangan</strong><span class="rc-dot" aria-hidden="true"></span></span>
+          <small>Scan QR, Checklist &amp; Unggah Foto</small>
+        </button>
+        <button type="button" class="role-chip" data-role-preset="auditor" aria-pressed="false">
+          <span class="rc-top"><strong>Auditor / Juri BTN</strong><span class="rc-dot" aria-hidden="true"></span></span>
+          <small>Baku Mutu 2025 &amp; Kalkulator Reuse</small>
+        </button>
+      </div>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="field">
+          <label for="login-email">Email Akun Demo</label>
+          <input id="login-email" type="email" value="pengelola@griyaharmoni.id" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="login-pass">Kata Sandi Demo</label>
+          <div class="pass-wrap">
+            <input id="login-pass" type="password" value="teras-demo-2026" autocomplete="current-password" required>
+            <button type="button" class="pass-toggle" id="toggle-pass" aria-pressed="false">Lihat</button>
+          </div>
+        </div>
+
+        <p id="login-error" class="form-error" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit">Masuk ke Platform TERAS</button>
+      </form>
+
+      <div class="login-note">
+        <span class="dot dot-ok" aria-hidden="true"></span>
+        <span>Simulasi data JSON berjalan di memori peramban: seluruh perubahan CRUD aktif selama sesi dan otomatis bersih saat halaman dimuat ulang.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="app-shell" hidden>
+  <a href="#main" class="skip-link">Langsung ke konten utama</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="wordmark">TERAS</span>
+      <span class="brand-sub">Aqua-Loop &amp; Asset Reliability</span>
+    </div>
+
+    <nav class="primary-nav" aria-label="Navigasi utama">
+      <a href="#dashboard" class="nav-link" data-nav="dashboard" aria-current="page">Dashboard</a>
+      <a href="#simulasi" class="nav-link" data-nav="simulasi">Siklus STP &amp; 3D</a>
+      <a href="#aset" class="nav-link" data-nav="aset">Aset &amp; QR <span class="nav-pill" id="nav-asset-pill">12</span></a>
+      <a href="#tiket" class="nav-link" data-nav="tiket">Tiket &amp; Backwash <span class="nav-pill" id="nav-tix-pill">3</span></a>
+      <a href="#teknisi" class="nav-link" data-nav="teknisi">App Teknisi <span class="nav-pill" id="nav-cl-pill">4/4</span></a>
+      <a href="#kepatuhan" class="nav-link" data-nav="kepatuhan">Baku Mutu 2025 <span class="dot dot-ok" id="nav-lab-dot" aria-hidden="true"></span></a>
+    </nav>
+
+    <div class="topbar-right">
+      <label class="cluster" for="cluster">
+        <span class="cluster-label sr-only">Klaster</span>
+        <select id="cluster" aria-label="Pilih klaster hunian">
+          <option value="harmoni">Klaster Griya Harmoni - Blok A &amp; B</option>
+          <option value="asri">Klaster Taman Asri - Blok C</option>
+          <option value="permai">Klaster Bukit Permai - Tahap 2</option>
+        </select>
+      </label>
+
+      <div class="gateway" id="gateway" role="status">
+        <span class="dot dot-ok" id="gw-dot" aria-hidden="true"></span>
+        <span id="gateway-text">ESP32 Online<span class="gw-detail"> · Real-Time</span></span>
+      </div>
+
+      <button type="button" class="user-btn" id="open-account-btn" aria-label="Pengaturan peran akun dan reset data demo">
+        <span class="avatar" id="user-avatar" aria-hidden="true">HD</span>
+        <span class="user-meta">
+          <strong id="user-role-label">Pengelola</strong>
+          <small id="user-name-label">Hella D.</small>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" data-view="dashboard" tabindex="-1">
+    <h1 class="sr-only" id="page-heading">Pusat Kendali Keandalan Aset dan Siklus Air Klaster Griya Harmoni</h1>
+
+    <div id="state-view" class="state-view" hidden></div>
+
+    <!-- VIEW 1 & 5: DASHBOARD + TECHNICIAN VIEW -->
+    <div id="app-view" class="layout">
+      <section class="kpis" aria-label="Ringkasan eksekutif">
+        <article class="card kpi">
+          <div class="kpi-top">
+            <h2 class="kpi-title">Total Aset Terpantau</h2>
+            <button type="button" class="link-btn kpi-link" data-jump-view="aset">Kelola</button>
+          </div>
+          <p class="kpi-value"><span id="kpi-asset-total">12</span> <span class="unit">Unit</span></p>
+          <p class="kpi-note" id="kpi-asset-note">Pompa Booster/Distribusi, Blower STP, RO &amp; MCB</p>
+        </article>
+
+        <article class="card kpi kpi-health">
+          <h2 class="kpi-title">Status Kesehatan Aset</h2>
+          <div class="health-bar" id="kpi-health-bar" role="img" aria-label="9 Normal, 2 Perhatian, 1 Perlu Inspeksi">
+            <span class="seg s-ok" style="flex:9"></span><span class="seg s-warn" style="flex:2"></span><span class="seg s-crit" style="flex:1"></span>
+          </div>
+          <ul class="health-legend">
+            <li><button type="button" class="health-btn" data-quick-filter="all" title="Tampilkan semua tiket"><span class="dot dot-ok" aria-hidden="true"></span><b id="kpi-ok-count">9</b> Normal</button></li>
+            <li><button type="button" class="health-btn" data-quick-filter="warn" title="Filter tiket Perhatian"><span class="dot dot-warn" aria-hidden="true"></span><b id="kpi-warn-count">2</b> Perhatian</button></li>
+            <li><button type="button" class="health-btn" data-quick-filter="crit" title="Filter tiket Perlu Inspeksi"><span class="dot dot-crit" aria-hidden="true"></span><b id="kpi-crit-count">1</b> Perlu Inspeksi</button></li>
+          </ul>
+        </article>
+
+        <article class="card kpi">
+          <div class="kpi-top">
+            <h2 class="kpi-title">Tiket &amp; Backwash Aktif</h2>
+            <button type="button" class="link-btn kpi-link" data-jump-view="tiket">Antrean</button>
+          </div>
+          <p class="kpi-value"><span id="kpi-tickets">3</span> <span class="unit">Tiket</span></p>
+          <p class="kpi-note"><span id="kpi-verify">1</span> Menunggu Verifikasi Foto · <span id="kpi-bw-due">1</span> Backwash</p>
+        </article>
+
+        <article class="card kpi">
+          <div class="kpi-top">
+            <h2 class="kpi-title">Air Daur Ulang &amp; Baku Mutu</h2>
+            <button type="button" class="link-btn kpi-link" data-jump-view="kepatuhan">Uji Lab</button>
+          </div>
+          <p class="kpi-value"><span id="kpi-reuse-daily">2.400</span> <span class="unit">L/hari</span></p>
+          <p class="kpi-note good" id="kpi-reuse-note">72 m³/bln reuse · 0,42 kWh/m³ · <span id="kpi-lab-status">Patuh Permen 11/2025</span></p>
+        </article>
+      </section>
+
+      <section class="card telemetry" aria-labelledby="chart-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="chart-title">Tren Arus Motor (A) &amp; Getaran (mm/s)</h2>
+            <p class="panel-sub" id="chart-sub">Pompa Booster Utama #01 (Ruang Pompa Timur) · ASSET-PMP-001 · <span id="chart-range-label">24 jam terakhir</span></p>
+          </div>
+          <div class="tele-actions">
+            <label class="sr-only" for="chart-asset-select">Pilih aset telemetri</label>
+            <select id="chart-asset-select" class="chart-asset-select" aria-label="Pilih unit aset pada grafik telemetri">
+              <option value="ASSET-PMP-001">Pompa Booster Utama #01</option>
+              <option value="ASSET-BLW-001">Blower Aerasi STP #01</option>
+              <option value="ASSET-PMP-002">Pompa Distribusi #02</option>
+              <option value="ASSET-RO-001">Unit Membran RO #01</option>
+            </select>
+            <div class="toggle-group" role="group" aria-label="Rentang waktu grafik">
+              <button type="button" data-range="6" aria-pressed="false">6 Jam</button>
+              <button type="button" data-range="24" aria-pressed="true">24 Jam</button>
+            </div>
+            <span class="badge b-warn" id="chart-badge"><span class="dot dot-warn" aria-hidden="true"></span>Perhatian</span>
+          </div>
+        </div>
+
+        <div class="legend" role="group" aria-label="Filter garis grafik">
+          <button type="button" class="legend-btn" data-series="arus" aria-pressed="true"><i class="key key-arus" aria-hidden="true"></i>Arus Motor (A)</button>
+          <button type="button" class="legend-btn" data-series="getar" aria-pressed="true"><i class="key key-getar" aria-hidden="true"></i>Getaran (mm/s)</button>
+          <span class="legend-static"><i class="key key-thr" aria-hidden="true"></i><span id="chart-thr-label">Ambang Peringatan (9,5 A)</span></span>
+          <span class="legend-tip">Klik kartu sensor untuk inspeksi 3D</span>
+        </div>
+
+        <div class="chart-wrap">
+          <svg id="chart" viewBox="0 0 960 400" role="img" tabindex="0"
+               aria-label="Grafik arus dan getaran unit utilitas TERAS. Gunakan panah kiri dan kanan untuk membaca nilai setiap titik waktu."></svg>
+          <div id="tip" class="tip" hidden></div>
+        </div>
+
+        <div class="sensors" id="sensor-grid" aria-label="Parameter sensor langsung, klik untuk lihat di simulasi 3D"></div>
+      </section>
+
+      <section class="card queue" aria-labelledby="queue-title">
+        <div class="panel-head queue-head">
+          <div>
+            <h2 id="queue-title">Antrean Tiket Tindakan</h2>
+            <p class="panel-sub">Deteksi sensor sampai verifikasi, urut prioritas</p>
+          </div>
+          <div class="queue-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="dash-new-ticket">+ Tiket</button>
+            <button type="button" class="btn btn-ghost btn-sm jump-tech-btn" id="jump-tech-btn">App Teknisi</button>
+          </div>
+        </div>
+
+        <div class="tix-filters" role="group" aria-label="Filter prioritas tiket">
+          <button type="button" class="filter-pill" data-tfilter="all" aria-pressed="true">Semua <span id="fc-all">3</span></button>
+          <button type="button" class="filter-pill" data-tfilter="crit" aria-pressed="false">Perlu Inspeksi <span id="fc-crit">1</span></button>
+          <button type="button" class="filter-pill" data-tfilter="warn" aria-pressed="false">Perhatian <span id="fc-warn">2</span></button>
+        </div>
+
+        <ol class="tickets" id="ticket-list"></ol>
+        <p id="tix-empty" class="tix-empty" hidden>Tidak ada tiket aktif pada filter ini. Pilih Semua atau buat tiket baru.</p>
+      </section>
+
+      <aside class="phone-col" id="tech-panel" aria-label="Tampilan teknisi lapangan">
+        <div class="tech-workspace-side" id="tech-workspace-side">
+          <section class="card tech-card-box" aria-labelledby="qr-scan-title">
+            <h2 id="qr-scan-title">Pemindaian QR Aset Lapangan</h2>
+            <p class="panel-sub">Masukkan atau pilih kode QR stiker pada panel/mesin STP untuk memuat checklist inspeksi otomatis.</p>
+            <form id="qr-scan-form" class="qr-scan-row">
+              <label for="qr-scan-input" class="sr-only">Kode QR Aset</label>
+              <input id="qr-scan-input" type="text" placeholder="Contoh: ASSET-PMP-002 atau ASSET-BLW-001" value="ASSET-PMP-001">
+              <button type="submit" class="btn btn-primary btn-sm" id="qr-scan-btn">Muat QR</button>
+            </form>
+            <div class="tech-select-wrap">
+              <label for="tech-asset-select">Atau Pilih dari Daftar Aset Aktif</label>
+              <select id="tech-asset-select"></select>
+            </div>
+          </section>
+
+          <section class="card tech-card-box" aria-labelledby="tech-open-title">
+            <div class="panel-head">
+              <div>
+                <h2 id="tech-open-title">Tugas Inspeksi Terbuka</h2>
+                <p class="panel-sub">Klik tugas untuk langsung mengisi checklist dan mengunggah bukti foto.</p>
+              </div>
+              <span class="nav-pill" id="tech-open-count">3</span>
+            </div>
+            <ul id="tech-task-list" class="tech-task-list"></ul>
+          </section>
+        </div>
+
+        <div class="phone-wrap">
+          <p class="phone-label">Tampilan Teknisi Lapangan</p>
+          <div class="phone" id="phone">
+            <div class="phone-screen">
+              <div class="app-status"><span>22:04</span><span>Wi-Fi · 87%</span></div>
+              <div class="tech-head">
+                <div class="qr" id="ph-qr-wrap" aria-hidden="true"></div>
+                <div>
+                  <p class="asset-id" id="ph-asset-id">ASSET-PMP-001</p>
+                  <p class="asset-name" id="ph-asset-name">Pompa Booster Utama #01</p>
+                  <p class="asset-loc" id="ph-asset-loc">Ruang Pompa Timur · Blok A</p>
+                </div>
+              </div>
+              <div class="tech-alert" id="ph-alert"><span class="dot dot-warn" id="ph-alert-dot" aria-hidden="true"></span><span id="ph-alert-text">Perhatian: arus 9,8 A, getaran 4,2 mm/s</span></div>
+              <div class="cl-head"><h2>Checklist Inspeksi</h2><span id="cl-count">4/4</span></div>
+              <div class="cl-bar" aria-hidden="true"><span id="cl-bar-fill" style="width:100%"></span></div>
+              <ul class="checklist" id="checklist">
+                <li><label><input type="checkbox" checked><span class="box" aria-hidden="true"></span><span class="cl-text">Periksa kebisingan &amp; getaran rumah bearing</span></label></li>
+                <li><label><input type="checkbox" checked><span class="box" aria-hidden="true"></span><span class="cl-text">Cek kebocoran seal &amp; sambungan pipa</span></label></li>
+                <li><label><input type="checkbox" checked><span class="box" aria-hidden="true"></span><span class="cl-text">Ukur arus &amp; suhu motor saat beban normal</span></label></li>
+                <li><label><input type="checkbox" checked><span class="box" aria-hidden="true"></span><span class="cl-text">Kencangkan baut dudukan &amp; kopling</span></label></li>
+              </ul>
+
+              <label class="tech-notes-label" for="ph-notes">Catatan Teknisi (Opsional)</label>
+              <textarea id="ph-notes" class="tech-notes-input" rows="2" placeholder="Contoh: Bearing dilumasi ulang, baut dikencangkan."></textarea>
+
+              <div class="photo-prev">
+                <img id="ph-photo-img" src="assets/foto-bearing-pompa.jpg" alt="Foto bukti inspeksi aset lapangan" width="1200" height="896">
+                <span class="photo-cap" id="ph-photo-cap">Foto bukti terunggah · 21:48</span>
+              </div>
+
+              <div class="photo-actions">
+                <label class="btn btn-ghost btn-sm upload-btn" for="ph-photo-file">
+                  <input type="file" id="ph-photo-file" accept="image/*" class="sr-only">
+                  Pilih Foto Perangkat
+                </label>
+                <button type="button" class="btn btn-ghost btn-sm" id="ph-photo-sample">Gunakan Foto Contoh</button>
+              </div>
+
+              <button type="button" class="btn btn-primary btn-block" id="send-report">Kirim Laporan &amp; Bukti Foto</button>
+              <p class="send-note" id="send-note" role="status" hidden></p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- VIEW 2: SIMULASI 3D & SIKLUS AIR STP (PFD) -->
+    <section id="sim-view" class="sim" hidden aria-labelledby="sim-title">
+      <div class="card sim-stage">
+        <div class="sim-head">
+          <div>
+            <h2 id="sim-title">Siklus Air Sirkular STP &amp; Simulasi 3D IoT</h2>
+            <p class="panel-sub" id="sim-desc" role="status">Skenario Normal: seluruh unit pra-pengolahan, blower aerasi, filter RO, dan tandon reuse stabil.</p>
+          </div>
+          <div class="sim-controls">
+            <div class="toggle-group" role="group" aria-label="Mode tampilan simulasi">
+              <button type="button" data-sim-mode="3d" aria-pressed="true">Simulasi 3D Alat</button>
+              <button type="button" data-sim-mode="pfd" aria-pressed="false">Skema PFD STP &amp; RO</button>
+            </div>
+            <div class="toggle-group" role="group" aria-label="Skenario simulasi">
+              <button type="button" data-sc="normal" aria-pressed="true">Normal</button>
+              <button type="button" data-sc="perhatian" aria-pressed="false">Perhatian</button>
+              <button type="button" data-sc="inspeksi" aria-pressed="false">Perlu Inspeksi</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-canvas" id="sim-canvas">
+          <div class="sim-hud-top">
+            <div class="sim-live-pill" id="sim-live-pill"><span class="dot dot-ok" id="sim-live-dot" aria-hidden="true"></span><span class="sim-live-text">Simulasi Real-Time</span></div>
+            <div class="sim-cam-bar" role="toolbar" aria-label="Kontrol kamera 3D">
+              <span class="sim-hint-text">Seret: putar 360° · Scroll: zoom</span>
+              <button type="button" class="cam-btn" id="sim-zoom-in" aria-label="Perbesar tampilan 3D">+</button>
+              <button type="button" class="cam-btn" id="sim-zoom-out" aria-label="Perkecil tampilan 3D">-</button>
+              <button type="button" class="cam-btn cam-btn-text" id="sim-pause" aria-pressed="false">Jeda</button>
+              <button type="button" class="cam-btn cam-btn-text" id="sim-reset">Reset</button>
+            </div>
+          </div>
+          <div class="sim-markers" id="sim-markers"></div>
+          <div class="sim-hw-legend" aria-label="Legenda komponen 3D">
+            <p class="hw-title">Komponen 3D Terpasang (Sesuai Skema Hardware &amp; Aqua-Loop):</p>
+            <ul>
+              <li><span class="hw-dot hw-blue" aria-hidden="true"></span>Panel (MCB 2P, PZEM-004T, CT, ESP32, OLED)</li>
+              <li><span class="hw-dot hw-warn" aria-hidden="true"></span>Motor Pompa &amp; Blower (ADXL345 &amp; DS18B20)</li>
+              <li><span class="hw-dot hw-ok" aria-hidden="true"></span>Pipa Flange, Sand/Carbon Filter &amp; RO (DP &amp; Flow)</li>
+              <li><span class="hw-dot hw-cyan" aria-hidden="true"></span>Tandon Reuse &amp; Distribusi Hunian</li>
+            </ul>
+          </div>
+          <p class="sim-fallback" id="sim-fallback" hidden>Peramban ini tidak dapat menampilkan grafik 3D (WebGL nonaktif). Gunakan tab Skema PFD STP &amp; RO untuk menyimulasikan alur proses.</p>
+        </div>
+
+        <div class="pfd-canvas" id="pfd-canvas" hidden>
+          <div class="pfd-topbar">
+            <div>
+              <strong>Process Flow Diagram (PFD) STP Extended Aeration &amp; Reuse</strong>
+              <span>Kapasitas Desain: 2 x 1.175 m³/hari · Klik salah satu blok proses untuk inspeksi sensor</span>
+            </div>
+            <ul class="pfd-legend" aria-label="Legenda jalur PFD">
+              <li><i class="pfd-line l-water" aria-hidden="true"></i>Air Limbah / Olahan</li>
+              <li><i class="pfd-line l-air" aria-hidden="true"></i>Suplai Udara Blower</li>
+              <li><i class="pfd-line l-sludge" aria-hidden="true"></i>Jalur Lumpur</li>
+              <li><i class="pfd-line l-chem" aria-hidden="true"></i>Dosis Kimia (Klorin/Polimer)</li>
+            </ul>
+          </div>
+
+          <svg id="pfd-svg" viewBox="0 0 1120 470" role="img" aria-label="Diagram alir proses STP Extended Aeration, Reverse Osmosis, dan Water Reuse TERAS">
+            <defs>
+              <marker id="arr-water" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#0066CC"/></marker>
+              <marker id="arr-air" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#059669"/></marker>
+              <marker id="arr-sludge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#D97706"/></marker>
+              <marker id="arr-chem" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#6D28D9"/></marker>
+            </defs>
+
+            <!-- ZONE 1: PRA-PENGOLAHAN -->
+            <g class="pfd-node" data-pfd="pra" tabindex="0" role="button" aria-label="Tahap 1 Pra-Pengolahan: Grease Trap, Grit Chamber, Equalizing Tank">
+              <rect class="pfd-zone" x="14" y="18" width="286" height="250" rx="10"/>
+              <circle class="pfd-st" id="pfd-dot-pra" cx="280" cy="36" r="7" fill="#10B981"/>
+              <text class="pfd-ztitle" x="26" y="40">1. PRA-PENGOLAHAN</text>
+
+              <text class="pfd-io" x="24" y="74">Dapur</text>
+              <path class="pfd-flow" d="M24,84 L88,84" stroke="#0066CC" marker-end="url(#arr-water)"/>
+              <rect class="pfd-box" x="92" y="58" width="84" height="44" rx="5"/>
+              <text class="pfd-lbl" x="134" y="78">Grease</text>
+              <text class="pfd-lbl" x="134" y="93">Trap</text>
+
+              <text class="pfd-io" x="24" y="140">Toilet</text>
+              <path class="pfd-flow" d="M24,150 L58,150" stroke="#0066CC" marker-end="url(#arr-water)"/>
+              <rect class="pfd-box" x="62" y="126" width="62" height="44" rx="5"/>
+              <text class="pfd-lbl" x="93" y="146">Grit</text>
+              <text class="pfd-lbl" x="93" y="160">Chamber</text>
+              <path class="pfd-flow" d="M124,150 L138,150" stroke="#0066CC" marker-end="url(#arr-water)"/>
+              <rect class="pfd-box" x="142" y="126" width="76" height="44" rx="5"/>
+              <text class="pfd-lbl" x="180" y="152">Comminutor</text>
+
+              <path class="pfd-flow" d="M176,80 L256,80 L256,124" stroke="#0066CC" fill="none" marker-end="url(#arr-water)"/>
+              <path class="pfd-flow" d="M218,150 L226,150" stroke="#0066CC" marker-end="url(#arr-water)"/>
+
+              <rect class="pfd-box" x="228" y="126" width="64" height="68" rx="5"/>
+              <text class="pfd-lbl" x="260" y="155">Equalizing</text>
+              <text class="pfd-lbl" x="260" y="170">Tank</text>
+              <rect class="pfd-pill" x="24" y="214" width="264" height="36" rx="5"/>
+              <text class="pfd-read" id="pfd-val-pra" x="156" y="236">Level 78% · Debit 150 L/mnt</text>
+            </g>
+
+            <!-- ZONE 2: BIOLOGIS, EFFLUENT & SLUDGE -->
+            <g class="pfd-node" data-pfd="bio" tabindex="0" role="button" aria-label="Tahap 2 Biologis Extended Aeration, Blower, Effluent, dan Lumpur">
+              <rect class="pfd-zone" x="314" y="18" width="388" height="434" rx="10"/>
+              <circle class="pfd-st" id="pfd-dot-bio" cx="682" cy="36" r="7" fill="#10B981"/>
+              <text class="pfd-ztitle" x="326" y="40">2. BIOLOGIS AERASI &amp; LUMPUR</text>
+
+              <rect class="pfd-box pfd-box-hl" x="332" y="54" width="112" height="42" rx="5"/>
+              <text class="pfd-lbl" x="388" y="73">Blower Pump</text>
+              <text class="pfd-sub" id="pfd-val-bio-arus" x="388" y="88">7,9 A · 2,4 mm/s</text>
+
+              <!-- Green blower air lines -->
+              <path class="pfd-flow" d="M388,96 L388,128" stroke="#059669" fill="none" marker-end="url(#arr-air)"/>
+              <path class="pfd-flow" d="M352,96 L352,110 L272,110 L272,124" stroke="#059669" fill="none" marker-end="url(#arr-air)"/>
+
+              <!-- Wastewater equalizing -> aeration -> sedimentation -> intermediate 1 -->
+              <path class="pfd-flow" d="M292,156 L338,156" stroke="#0066CC" marker-end="url(#arr-water)"/>
+              <rect class="pfd-box" x="342" y="130" width="90" height="62" rx="5"/>
+              <text class="pfd-lbl" x="387" y="158">Aeration</text>
+              <text class="pfd-lbl" x="387" y="173">Tank</text>
+
+              <path class="pfd-flow" d="M432,156 L456,156" stroke="#0066CC" marker-end="url(#arr-water)"/>
+              <polygon class="pfd-box" points="460,130 546,130 546,184 514,210 492,210 460,184"/>
+              <text class="pfd-lbl" x="503" y="156">Sedimentation</text>
+              <text class="pfd-lbl" x="503" y="171">Tank</text>
+
+              <path class="pfd-flow" d="M546,156 L574,156" stroke="#0066CC" marker-end="url(#arr-water)"/>
+              <rect class="pfd-box" x="578" y="132" width="108" height="58" rx="5"/>
+              <text class="pfd-lbl" x="632" y="158">Intermediate</text>
+              <text class="pfd-lbl" x="632" y="173">Tank 1</text>
+
+              <!-- Effluent discharge branch -->
+              <path class="pfd-flow" d="M632,132 L632,110 L512,110 L512,86 L532,86" stroke="#0066CC" fill="none" marker-end="url(#arr-water)"/>
+              <rect class="pfd-box-sm" x="536" y="64" width="68" height="36" rx="4"/>
+              <text class="pfd-sub" x="570" y="80">Klorinasi</text>
+              <text class="pfd-sub" x="570" y="93">Effluent</text>
+              <path class="pfd-flow" d="M604,82 L620,82" stroke="#0066CC" marker-end="url(#arr-water)"/>
+              <rect class="pfd-box-sm" x="624" y="64" width="66" height="36" rx="4"/>
+              <text class="pfd-sub" x="657" y="80">Ke Sungai</text>
+              <text class="pfd-sub" x="657" y="93">Krukut</text>
+              <path class="pfd-flow" d="M570,48 L570,62" stroke="#6D28D9" marker-end="url(#arr-chem)"/>
+
+              <!-- Sludge line -->
+              <path class="pfd-flow" d="M503,210 L503,262" stroke="#D97706" marker-end="url(#arr-sludge)"/>
+              <rect class="pfd-box" x="458" y="266" width="106" height="56" rx="5"/>
+              <text class="pfd-lbl" x="511" y="292">Sludge</text>
+              <text class="pfd-lbl" x="511" y="307">Storage</text>
+
+              <path class="pfd-flow" d="M458,294 L424,294" stroke="#D97706" marker-end="url(#arr-sludge)"/>
+              <rect class="pfd-box-sm" x="342" y="268" width="78" height="50" rx="4"/>
+              <text class="pfd-sub" x="381" y="291">Low Mixing</text>
+              <text class="pfd-sub" x="381" y="304">+ Polimer</text>
+              <path class="pfd-flow" d="M381,244 L381,266" stroke="#6D28D9" marker-end="url(#arr-chem)"/>
+
+              <path class="pfd-flow" d="M381,318 L381,346" stroke="#D97706" marker-end="url(#arr-sludge)"/>
+              <rect class="pfd-box-sm" x="330" y="350" width="112" height="38" rx="4"/>
+              <text class="pfd-sub" x="386" y="373">Truk Tangki PD PAL</text>
+
+              <rect class="pfd-pill" x="462" y="396" width="224" height="36" rx="5"/>
+              <text class="pfd-read" id="pfd-val-bio" x="574" y="418">Suhu 48,0 °C · pH 7,2 · Blower OK</text>
+            </g>
+
+            <!-- ZONE 3: FILTRASI LANJUTAN & RO -->
+            <g class="pfd-node" data-pfd="ro" tabindex="0" role="button" aria-label="Tahap 3 Filtrasi Lanjutan: Clarifier, Sand Filter, Carbon Filter, dan Membran RO">
+              <rect class="pfd-zone" x="714" y="18" width="236" height="434" rx="10"/>
+              <circle class="pfd-st" id="pfd-dot-ro" cx="932" cy="36" r="7" fill="#10B981"/>
+              <text class="pfd-ztitle" x="724" y="40">3. FILTRASI &amp; MEMBRAN RO</text>
+
+              <path class="pfd-flow" d="M686,162 L726,162 L726,102 L740,102" stroke="#0066CC" fill="none" marker-end="url(#arr-water)"/>
+              <rect class="pfd-box-sm" x="744" y="78" width="82" height="44" rx="4"/>
+              <text class="pfd-sub" x="785" y="98">Low Mixing &amp;</text>
+              <text class="pfd-sub" x="785" y="112">Clarifier Tank</text>
+
+              <path class="pfd-flow" d="M826,100 L848,100" stroke="#0066CC" marker-end="url(#arr-water)"/>
+              <rect class="pfd-box-sm" x="852" y="78" width="84" height="44" rx="4"/>
+              <text class="pfd-sub" x="894" y="98">Intermediate</text>
+              <text class="pfd-sub" x="894" y="112">Tank 2</text>
+
+              <!-- Clarifier sludge return to Sludge Storage -->
+              <path class="pfd-flow" d="M785,122 L785,340 L511,340 L511,324" stroke="#D97706" fill="none" marker-end="url(#arr-sludge)"/>
+
+              <path class="pfd-flow" d="M894,122 L894,154" stroke="#0066CC" marker-end="url(#arr-water)"/>
+              <rect class="pfd-box" x="850" y="158" width="86" height="58" rx="12"/>
+              <text class="pfd-lbl" x="893" y="185">Sand</text>
+              <text class="pfd-lbl" x="893" y="200">Filter</text>
+
+              <path class="pfd-flow" d="M850,187 L826,187" stroke="#0066CC" marker-end="url(#arr-water)"/>
+              <rect class="pfd-box" x="736" y="158" width="86" height="58" rx="12"/>
+              <text class="pfd-lbl" x="779" y="185">Carbon</text>
+              <text class="pfd-lbl" x="779" y="200">Filter</text>
+
+              <!-- Chlorine dosing -->
+              <path class="pfd-flow" d="M779,216 L779,244" stroke="#0066CC" marker-end="url(#arr-water)"/>
+              <path class="pfd-flow" d="M732,232 L777,232" stroke="#6D28D9" marker-end="url(#arr-chem)"/>
+              <rect class="pfd-box pfd-box-hl" x="734" y="248" width="200" height="72" rx="6"/>
+              <text class="pfd-lbl" x="834" y="276">Unit Reverse Osmosis (RO)</text>
+              <text class="pfd-sub" id="pfd-val-ro" x="834" y="294">Delta-P 0,65 Bar · Pipa 3,5 Bar</text>
+              <text class="pfd-sub" x="834" y="309">Backwash Delta-P &amp; TDS &lt; 100 ppm</text>
+
+              <rect class="pfd-pill" x="728" y="396" width="208" height="36" rx="5"/>
+              <text class="pfd-read" id="pfd-val-ro-foot" x="832" y="418">Delta-P: Normal · Siap Reuse</text>
+            </g>
+
+            <!-- ZONE 4: WATER REUSE DISTRIBUTION -->
+            <g class="pfd-node" data-pfd="reuse" tabindex="0" role="button" aria-label="Tahap 4 Treated Water Tank dan Distribusi Water Reuse">
+              <rect class="pfd-zone" x="962" y="18" width="144" height="434" rx="10"/>
+              <circle class="pfd-st" id="pfd-dot-reuse" cx="1090" cy="36" r="7" fill="#10B981"/>
+              <text class="pfd-ztitle" x="974" y="40">4. WATER REUSE</text>
+
+              <path class="pfd-flow" d="M934,284 L980,284" stroke="#0066CC" marker-end="url(#arr-water)"/>
+              <rect class="pfd-box" x="984" y="244" width="102" height="78" rx="6"/>
+              <text class="pfd-lbl" x="1035" y="274">Treated</text>
+              <text class="pfd-lbl" x="1035" y="289">Water Tank</text>
+              <text class="pfd-sub" id="pfd-val-reuse" x="1035" y="308">Level 78%</text>
+
+              <path class="pfd-flow" d="M1035,244 L1035,190" stroke="#0066CC" marker-end="url(#arr-water)"/>
+              <rect class="pfd-box-sm" x="982" y="128" width="106" height="58" rx="5"/>
+              <text class="pfd-sub" x="1035" y="151">Carwash &amp;</text>
+              <text class="pfd-sub" x="1035" y="166">Taman Warga</text>
+
+              <path class="pfd-flow" d="M1035,322 L1035,366" stroke="#0066CC" marker-end="url(#arr-water)"/>
+              <rect class="pfd-box-sm" x="982" y="370" width="106" height="58" rx="5"/>
+              <text class="pfd-sub" x="1035" y="395">Cooling Tower</text>
+              <text class="pfd-sub" x="1035" y="410">Utilitas</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="sim-side">
+        <article class="card sim-detail" aria-live="polite">
+          <div class="sim-detail-top"><span class="sim-kicker" id="sd-kicker">Detail Komponen 3D</span><span class="badge" id="sd-badge"></span></div>
+          <h3 id="sd-title"></h3>
+          <p class="sd-desc" id="sd-desc"></p>
+          <dl class="sd-meta">
+            <div><dt>Kode QR Aset</dt><dd id="sd-qr"></dd></div>
+            <div><dt>Hardware Terpasang</dt><dd id="sd-hw"></dd></div>
+          </dl>
+          <ul class="sd-reads" id="sd-reads"></ul>
+          <button type="button" class="btn btn-primary btn-sm sd-action" id="sd-create-ticket" hidden>Simulasikan Tiket ke Antrean</button>
+        </article>
+
+        <section class="card sim-sliders" aria-labelledby="slider-title">
+          <div class="sliders-head">
+            <h3 id="slider-title">Uji Parameter Sensor Manual</h3>
+            <button type="button" class="link-btn" id="slider-reset">Reset Normal</button>
+          </div>
+          <div class="slider-grid">
+            <label class="slider-row" for="sl-arus">
+              <span class="sl-top"><span>Arus Blower/Pompa (9,5 A)</span><output id="out-arus" for="sl-arus">7,9 A</output></span>
+              <input type="range" id="sl-arus" min="5.0" max="14.0" step="0.1" value="7.9">
+            </label>
+            <label class="slider-row" for="sl-getar">
+              <span class="sl-top"><span>Getaran (4,0 mm/s)</span><output id="out-getar" for="sl-getar">2,4 mm/s</output></span>
+              <input type="range" id="sl-getar" min="1.0" max="9.0" step="0.1" value="2.4">
+            </label>
+            <label class="slider-row" for="sl-suhu">
+              <span class="sl-top"><span>Suhu Motor (65,0 °C)</span><output id="out-suhu" for="sl-suhu">48,0 °C</output></span>
+              <input type="range" id="sl-suhu" min="35.0" max="90.0" step="0.5" value="48.0">
+            </label>
+            <label class="slider-row" for="sl-dp">
+              <span class="sl-top"><span>Delta-P Filter RO (1,2 Bar)</span><output id="out-dp" for="sl-dp">0,65 Bar</output></span>
+              <input type="range" id="sl-dp" min="0.2" max="2.4" step="0.05" value="0.65">
+            </label>
+            <label class="slider-row" for="sl-ph">
+              <span class="sl-top"><span>pH Air Olahan (6,0 - 9,0)</span><output id="out-ph" for="sl-ph">7,2</output></span>
+              <input type="range" id="sl-ph" min="5.2" max="9.8" step="0.1" value="7.2">
+            </label>
+            <label class="slider-row" for="sl-tandon">
+              <span class="sl-top"><span>Level Tandon (Min 30%)</span><output id="out-tandon" for="sl-tandon">78%</output></span>
+              <input type="range" id="sl-tandon" min="10" max="100" step="1" value="78">
+            </label>
+          </div>
+        </section>
+
+        <ol class="sim-list" id="sim-list" aria-label="Daftar komponen atau tahap proses"></ol>
+      </div>
+    </section>
+
+    <!-- VIEW 3: MANAJEMEN ASET & QR (FULL CRUD) -->
+    <section id="assets-view" class="page-view" hidden aria-labelledby="assets-title">
+      <div class="page-head">
+        <div>
+          <h2 id="assets-title">Manajemen Aset Utilitas &amp; Kode QR</h2>
+          <p class="panel-sub">Inventaris terpusat seluruh unit blower STP, pompa distribusi, filtrasi RO, tangki, dan panel MCB beserta node ESP32.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-ghost" id="btn-export-assets">Unduh CSV</button>
+          <button type="button" class="btn btn-primary" id="btn-add-asset">+ Tambah Aset Baru</button>
+        </div>
+      </div>
+
+      <div class="card toolbar">
+        <label class="search-field" for="asset-search">
+          <span class="sr-only">Cari aset</span>
+          <input type="search" id="asset-search" placeholder="Cari nama aset, kode QR, lokasi, atau node ESP32...">
+        </label>
+        <label class="select-field" for="asset-cat-filter">
+          <span class="sr-only">Filter kategori</span>
+          <select id="asset-cat-filter" aria-label="Filter kategori aset">
+            <option value="all">Semua Kategori</option>
+          </select>
+        </label>
+        <div class="tix-filters" role="group" aria-label="Filter status kesehatan aset">
+          <button type="button" class="filter-pill" data-afilter="all" aria-pressed="true">Semua</button>
+          <button type="button" class="filter-pill" data-afilter="ok" aria-pressed="false">Normal</button>
+          <button type="button" class="filter-pill" data-afilter="warn" aria-pressed="false">Perhatian</button>
+          <button type="button" class="filter-pill" data-afilter="crit" aria-pressed="false">Perlu Inspeksi</button>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div id="assets-table-wrap"></div>
+        <div id="assets-empty" class="empty-block" hidden>
+          <p>Tidak ada aset yang sesuai dengan kata kunci atau filter status saat ini.</p>
+          <button type="button" class="btn btn-ghost btn-sm" id="asset-reset-filter">Reset Filter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: TIKET KERJA & JADWAL BACKWASH FILTER (FULL CRUD) -->
+    <section id="tickets-view" class="page-view" hidden aria-labelledby="tickets-title">
+      <div class="page-head">
+        <div>
+          <h2 id="tickets-title">Tiket Kerja Teknisi &amp; Jadwal Backwash Filter</h2>
+          <p class="panel-sub">Tindak lanjut anomali sensor, penugasan teknisi lapangan, verifikasi bukti foto, dan rutinitas perawatan filter STP/RO.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-ghost" id="btn-add-schedule">+ Jadwal Backwash</button>
+          <button type="button" class="btn btn-primary" id="btn-add-ticket">+ Buat Tiket Baru</button>
+        </div>
+      </div>
+
+      <div class="subtabs" role="tablist" aria-label="Kategori daftar kerja">
+        <button type="button" class="subtab" role="tab" id="tab-btn-tickets" aria-selected="true" aria-controls="panel-tickets" data-tix-tab="tickets">Tiket Kerja Teknisi <span class="nav-pill" id="tab-tix-count">3</span></button>
+        <button type="button" class="subtab" role="tab" id="tab-btn-schedules" aria-selected="false" aria-controls="panel-schedules" data-tix-tab="schedules" tabindex="-1">Jadwal Backwash &amp; Preventif <span class="nav-pill" id="tab-sch-count">5</span></button>
+      </div>
+
+      <div id="panel-tickets" role="tabpanel" aria-labelledby="tab-btn-tickets">
+        <div class="card toolbar">
+          <label class="search-field" for="tix-search">
+            <span class="sr-only">Cari tiket</span>
+            <input type="search" id="tix-search" placeholder="Cari ID tiket, nama aset, gangguan, atau teknisi...">
+          </label>
+          <label class="select-field" for="tix-stage-filter">
+            <span class="sr-only">Filter tahap</span>
+            <select id="tix-stage-filter" aria-label="Filter tahap penyelesaian tiket">
+              <option value="all">Semua Tahap</option>
+              <option value="open">Aktif (Belum Selesai)</option>
+              <option value="verify">Perlu Verifikasi Foto</option>
+              <option value="done">Selesai / Ditutup</option>
+            </select>
+          </label>
+          <div class="tix-filters" role="group" aria-label="Filter prioritas">
+            <button type="button" class="filter-pill" data-tpfilter="all" aria-pressed="true">Semua</button>
+            <button type="button" class="filter-pill" data-tpfilter="crit" aria-pressed="false">Perlu Inspeksi</button>
+            <button type="button" class="filter-pill" data-tpfilter="warn" aria-pressed="false">Perhatian</button>
+          </div>
+        </div>
+        <div id="full-ticket-list"></div>
+      </div>
+
+      <div id="panel-schedules" role="tabpanel" aria-labelledby="tab-btn-schedules" hidden>
+        <div class="card toolbar">
+          <div class="tix-filters" role="group" aria-label="Filter status jadwal perawatan">
+            <button type="button" class="filter-pill" data-sfilter="all" aria-pressed="true">Semua Jadwal</button>
+            <button type="button" class="filter-pill" data-sfilter="Jatuh Tempo" aria-pressed="false">Jatuh Tempo</button>
+            <button type="button" class="filter-pill" data-sfilter="Terjadwal" aria-pressed="false">Terjadwal</button>
+            <button type="button" class="filter-pill" data-sfilter="Selesai" aria-pressed="false">Selesai</button>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div id="schedule-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: KEPATUHAN BAKU MUTU 2025 & KALKULATOR WATER REUSE (FULL CRUD) -->
+    <section id="compliance-view" class="page-view" hidden aria-labelledby="compliance-title">
+      <div class="page-head">
+        <div>
+          <h2 id="compliance-title">Uji Lab Baku Mutu 2025 &amp; Simulasi Water Reuse</h2>
+          <p class="panel-sub">Arsip pengujian kualitas air olahan STP terhadap Permen LH/BPLH No. 11 Tahun 2025 (Lampiran I Bagian B: Penyiraman &amp; Pencucian) serta bukti konservasi air.</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-ghost" id="btn-export-lab">Unduh CSV Audit</button>
+          <button type="button" class="btn btn-primary" id="btn-add-lab">+ Tambah Hasil Uji Lab</button>
+        </div>
+      </div>
+
+      <article class="card compliance-banner" id="lab-overall-banner">
+        <div>
+          <div class="cb-top">
+            <span class="badge b-ok" id="lab-banner-badge"><span class="dot dot-ok" aria-hidden="true"></span>Memenuhi Baku Mutu Reuse 2025</span>
+            <span class="cb-meta" id="lab-banner-meta">Sampel Terakhir: 28 Nov 2026</span>
+          </div>
+          <h3 id="lab-banner-title">Air Olahan Layak Distribusi Taman &amp; Carwash</h3>
+          <p id="lab-banner-desc">Keenam parameter wajib Permen LH/BPLH No. 11 Tahun 2025 berada dalam ambang aman berdasarkan catatan uji laboratorium terakhir.</p>
+        </div>
+      </article>
+
+      <div class="lab-kpi-grid" id="lab-kpi-grid" aria-label="6 Parameter Baku Mutu Permen LH/BPLH 11/2025"></div>
+
+      <div class="compliance-grid">
+        <section class="card table-card" aria-labelledby="lab-archive-title">
+          <div class="card-section-head">
+            <div>
+              <h3 id="lab-archive-title">Arsip Riwayat Uji Laboratorium Berkala</h3>
+              <p class="panel-sub">Catat hasil sampling BOD, COD, TSS, pH, Fecal Coliform, dan Sisa Klorin (parameter non-sensor langsung).</p>
+            </div>
+            <div class="tix-filters" role="group" aria-label="Filter kepatuhan log lab">
+              <button type="button" class="filter-pill" data-lfilter="all" aria-pressed="true">Semua</button>
+              <button type="button" class="filter-pill" data-lfilter="pass" aria-pressed="false">Memenuhi</button>
+              <button type="button" class="filter-pill" data-lfilter="fail" aria-pressed="false">Melebihi Baku Mutu</button>
+            </div>
+          </div>
+          <div class="toolbar-inline">
+            <label class="search-field" for="lab-search">
+              <span class="sr-only">Cari catatan uji lab</span>
+              <input type="search" id="lab-search" placeholder="Cari ID log, titik sampling, atau keterangan...">
+            </label>
+          </div>
+          <div id="lab-list"></div>
+        </section>
+
+        <aside class="card reuse-calc" aria-labelledby="reuse-calc-title">
+          <h3 id="reuse-calc-title">Simulasi Substitusi Air Bersih (SNI 03-7065-2005)</h3>
+          <p class="panel-sub">Model perencanaan penghematan air dari daur ulang efluen STP berbasis acuan 120 L/orang/hari.</p>
+
+          <div class="calc-inputs">
+            <label class="slider-row" for="calc-residents">
+              <span class="sl-top"><span>Jumlah Penghuni Klaster</span><output id="out-calc-res" for="calc-residents">100 orang</output></span>
+              <input type="range" id="calc-residents" min="40" max="500" step="10" value="100">
+            </label>
+            <label class="slider-row" for="calc-reuse-pct">
+              <span class="sl-top"><span>Porsi Alokasi Water Reuse (RO)</span><output id="out-calc-pct" for="calc-reuse-pct">20%</output></span>
+              <input type="range" id="calc-reuse-pct" min="10" max="40" step="5" value="20">
+            </label>
+          </div>
+
+          <div class="calc-bar" role="img" aria-label="Komposisi substitusi air daur ulang terhadap kebutuhan air bersih">
+            <span class="calc-bar-reuse" id="calc-bar-reuse" style="width:20%"></span>
+            <span class="calc-bar-fresh" id="calc-bar-fresh" style="width:80%"></span>
+          </div>
+          <div class="calc-bar-labels">
+            <span><i class="dot dot-ok" aria-hidden="true"></i> Air Reuse RO: <b id="calc-pct-reuse-lbl">20%</b></span>
+            <span>Kebutuhan Air Baru: <b id="calc-pct-fresh-lbl">80%</b></span>
+          </div>
+
+          <dl class="calc-metrics">
+            <div><dt>Kebutuhan Total Klaster</dt><dd id="calc-total-daily">12.000 L/hari</dd></div>
+            <div><dt>Air Bersih Dihemat per Hari</dt><dd class="good-val" id="calc-reuse-daily">2.400 L/hari</dd></div>
+            <div><dt>Potensi Penghematan Bulanan</dt><dd id="calc-reuse-monthly">72,0 m³/bulan</dd></div>
+            <div><dt>Potensi Penghematan Tahunan</dt><dd id="calc-reuse-yearly">876,0 m³/tahun</dd></div>
+          </dl>
+
+          <p class="calc-disclaimer">Catatan ilmiah: Angka penghematan merupakan simulasi perencanaan (SNI 03-7065-2005) untuk penyiraman taman &amp; carwash; acuan industri pemeliharaan berbasis kondisi (U.S. DOE/PNNL: -35-45% downtime) akan divalidasi pada pilot 30-60 hari untuk mendukung kriteria GREENSHIP Homes dan Green Mortgage BTN.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigasi seluler">
+    <a href="#dashboard" class="bnav-link" data-nav="dashboard" aria-current="page">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      <span>Beranda</span>
+    </a>
+    <a href="#simulasi" class="bnav-link" data-nav="simulasi">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/></svg>
+      <span>STP 3D</span>
+    </a>
+    <a href="#aset" class="bnav-link" data-nav="aset">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h3"/></svg>
+      <span>Aset</span>
+    </a>
+    <a href="#tiket" class="bnav-link" data-nav="tiket">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h6"/></svg>
+      <span>Tiket</span>
+    </a>
+    <a href="#teknisi" class="bnav-link" data-nav="teknisi">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Teknisi</span>
+    </a>
+    <a href="#kepatuhan" class="bnav-link" data-nav="kepatuhan">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+      <span>Mutu</span>
+    </a>
+  </nav>
+</div>
+
+<!-- 1. Photo Proof Dialog -->
+<dialog id="photo-dialog" closedby="any" aria-labelledby="pd-title">
+  <form method="dialog" class="pd">
+    <div class="pd-head"><h2 id="pd-title">Bukti Foto Inspeksi</h2><button class="btn btn-ghost btn-sm" value="x">Tutup</button></div>
+    <img id="pd-img" src="assets/foto-bearing-pompa.jpg" alt="Foto bukti inspeksi aset lapangan" width="1200" height="896">
+    <p class="pd-meta" id="pd-meta">Diunggah Galih A. · 30 Nov 2026, 21:48 WIB</p>
+  </form>
+</dialog>
+
+<!-- 2. Asset Create/Edit Dialog -->
+<dialog id="asset-dialog" closedby="any" aria-labelledby="asset-dlg-title">
+  <form id="asset-form" class="modal-form">
+    <div class="pd-head">
+      <h2 id="asset-dlg-title">Tambah Aset Baru</h2>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="asset-dialog">Tutup</button>
+    </div>
+    <input type="hidden" id="af-id">
+    <div class="form-grid">
+      <div class="field">
+        <label for="af-qr">Kode QR Aset</label>
+        <input id="af-qr" type="text" required placeholder="ASSET-PMP-004">
+      </div>
+      <div class="field">
+        <label for="af-name">Nama Aset / Mesin</label>
+        <input id="af-name" type="text" required placeholder="Contoh: Pompa Sirkulasi RO #02">
+      </div>
+      <div class="field">
+        <label for="af-category">Kategori</label>
+        <select id="af-category" required></select>
+      </div>
+      <div class="field">
+        <label for="af-status">Status Kesehatan</label>
+        <select id="af-status" required>
+          <option value="ok">Normal</option>
+          <option value="warn">Perhatian</option>
+          <option value="crit">Perlu Inspeksi</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="af-location">Lokasi Terpasang</label>
+        <input id="af-location" type="text" required placeholder="Contoh: Rumah Filtrasi STP">
+      </div>
+      <div class="field">
+        <label for="af-node">ID Node ESP32</label>
+        <input id="af-node" type="text" required placeholder="ESP32-NODE-07">
+      </div>
+      <div class="field">
+        <label for="af-arus">Arus Saat Ini (A)</label>
+        <input id="af-arus" type="number" step="0.1" min="0" value="6.5" required>
+      </div>
+      <div class="field">
+        <label for="af-thr">Ambang Peringatan (A)</label>
+        <input id="af-thr" type="number" step="0.1" min="1" value="9.5" required>
+      </div>
+      <div class="field field-full">
+        <label for="af-notes">Catatan Teknis &amp; Sensor</label>
+        <textarea id="af-notes" rows="2" placeholder="Deskripsi sensor yang menempel atau riwayat catatan."></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close-dialog="asset-dialog">Batal</button>
+      <button type="submit" class="btn btn-primary" id="af-submit">Simpan Aset</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 3. Asset Detail & QR Preview Dialog -->
+<dialog id="asset-detail-dialog" closedby="any" aria-labelledby="ad-title">
+  <div class="modal-form">
+    <div class="pd-head">
+      <h2 id="ad-title">Detail Aset &amp; Stiker QR</h2>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="asset-detail-dialog">Tutup</button>
+    </div>
+    <div class="ad-body">
+      <div class="ad-qr-box">
+        <div id="ad-qr-svg" class="ad-qr-svg"></div>
+        <strong id="ad-qr-code">ASSET-PMP-001</strong>
+        <button type="button" class="btn btn-ghost btn-sm" id="ad-download-qr">Unduh QR (.svg)</button>
+      </div>
+      <div class="ad-info">
+        <div class="ad-status-row"><span class="badge b-ok" id="ad-badge">Normal</span><span id="ad-node" class="t-id">ESP32-NODE-01</span></div>
+        <h3 id="ad-name">Nama Aset</h3>
+        <p id="ad-loc" class="panel-sub"></p>
+        <dl class="ad-specs">
+          <div><dt>Kategori</dt><dd id="ad-cat"></dd></div>
+          <div><dt>Pembacaan Utama</dt><dd id="ad-metric"></dd></div>
+          <div><dt>Ambang Arus</dt><dd id="ad-thr"></dd></div>
+          <div><dt>Tiket Terkait</dt><dd id="ad-tickets"></dd></div>
+        </dl>
+        <p id="ad-notes" class="ad-notes"></p>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-ghost" id="ad-open-edit">Edit Aset</button>
+      <button type="button" class="btn btn-primary" id="ad-open-tech">Buka Checklist Teknisi</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- 4. Work Ticket Create/Edit Dialog -->
+<dialog id="ticket-dialog" closedby="any" aria-labelledby="tix-dlg-title">
+  <form id="ticket-form" class="modal-form">
+    <div class="pd-head">
+      <h2 id="tix-dlg-title">Buat Tiket Kerja Baru</h2>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="ticket-dialog">Tutup</button>
+    </div>
+    <input type="hidden" id="tf-id">
+    <div class="form-grid">
+      <div class="field field-full">
+        <label for="tf-asset">Unit Aset Terkait</label>
+        <select id="tf-asset" required></select>
+      </div>
+      <div class="field field-full">
+        <label for="tf-title">Ringkasan Keluhan / Anomali</label>
+        <input id="tf-title" type="text" required placeholder="Contoh: Kebocoran seal mekanis pompa atau Filter jenuh">
+      </div>
+      <div class="field">
+        <label for="tf-level">Tingkat Prioritas</label>
+        <select id="tf-level" required>
+          <option value="warn">Perhatian (Kuning)</option>
+          <option value="crit">Perlu Inspeksi (Merah)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="tf-tech">Teknisi Penanggung Jawab</label>
+        <select id="tf-tech"></select>
+      </div>
+      <div class="field field-full">
+        <label for="tf-stage">Tahap Alur Kerja</label>
+        <select id="tf-stage">
+          <option value="0">1. Deteksi Sensor (Menunggu Penugasan)</option>
+          <option value="1">2. Checklist Digital (Menunggu Inspeksi Lapangan)</option>
+          <option value="3">3. Bukti Foto Diunggah (Perlu Verifikasi)</option>
+          <option value="4">4. Verifikasi Selesai &amp; Ditutup</option>
+        </select>
+      </div>
+      <div class="field field-full">
+        <label for="tf-notes">Catatan Teknis / Instruksi Lapangan</label>
+        <textarea id="tf-notes" rows="2" placeholder="Detail tindakan yang perlu diperiksa teknisi."></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close-dialog="ticket-dialog">Batal</button>
+      <button type="submit" class="btn btn-primary" id="tf-submit">Simpan Tiket</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 5. Backwash / Preventive Schedule Create/Edit Dialog -->
+<dialog id="backwash-dialog" closedby="any" aria-labelledby="bw-dlg-title">
+  <form id="backwash-form" class="modal-form">
+    <div class="pd-head">
+      <h2 id="bw-dlg-title">Tambah Jadwal Backwash / Preventif</h2>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="backwash-dialog">Tutup</button>
+    </div>
+    <input type="hidden" id="bf-id">
+    <div class="form-grid">
+      <div class="field field-full">
+        <label for="bf-title">Nama Pekerjaan Rutin</label>
+        <input id="bf-title" type="text" required placeholder="Contoh: Backwash Sand Filter #02">
+      </div>
+      <div class="field">
+        <label for="bf-asset">Unit Filtrasi / STP</label>
+        <select id="bf-asset" required></select>
+      </div>
+      <div class="field">
+        <label for="bf-interval">Siklus Rutin</label>
+        <select id="bf-interval" required>
+          <option value="Setiap 3 Hari">Setiap 3 Hari</option>
+          <option value="Setiap 7 Hari">Setiap 7 Hari</option>
+          <option value="Mingguan">Mingguan</option>
+          <option value="Bulanan">Bulanan</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bf-date">Jadwal Berikutnya</label>
+        <input id="bf-date" type="text" required placeholder="05 Des 2026">
+      </div>
+      <div class="field">
+        <label for="bf-assignee">Petugas</label>
+        <select id="bf-assignee" required></select>
+      </div>
+      <div class="field field-full">
+        <label for="bf-status">Status Jadwal</label>
+        <select id="bf-status" required>
+          <option value="Terjadwal">Terjadwal</option>
+          <option value="Jatuh Tempo">Jatuh Tempo</option>
+          <option value="Selesai">Selesai</option>
+        </select>
+      </div>
+      <div class="field field-full">
+        <label for="bf-notes">Catatan SOP</label>
+        <textarea id="bf-notes" rows="2" placeholder="Durasi pembilasan atau ambang beda tekanan filter."></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close-dialog="backwash-dialog">Batal</button>
+      <button type="submit" class="btn btn-primary" id="bf-submit">Simpan Jadwal</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 6. Lab Water Quality Create/Edit Dialog -->
+<dialog id="lab-dialog" closedby="any" aria-labelledby="lab-dlg-title">
+  <form id="lab-form" class="modal-form">
+    <div class="pd-head">
+      <h2 id="lab-dlg-title">Tambah Hasil Uji Lab Baku Mutu 2025</h2>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="lab-dialog">Tutup</button>
+    </div>
+    <input type="hidden" id="lf-id">
+    <div class="form-grid">
+      <div class="field">
+        <label for="lf-date">Tanggal Sampling</label>
+        <input id="lf-date" type="date" required value="2026-12-01">
+      </div>
+      <div class="field">
+        <label for="lf-lab">Nama Laboratorium</label>
+        <input id="lf-lab" type="text" required value="Lab Lingkungan Terakreditasi KAN">
+      </div>
+      <div class="field field-full">
+        <label for="lf-point">Titik Pengambilan Sampel</label>
+        <input id="lf-point" type="text" required value="Outlet Treated Water &amp; RO (Reuse Taman &amp; Carwash)">
+      </div>
+      <div class="field">
+        <label for="lf-ph">pH (Baku Mutu 6,0 - 9,0)</label>
+        <input id="lf-ph" type="number" step="0.1" min="1" max="14" value="7.1" required>
+      </div>
+      <div class="field">
+        <label for="lf-bod">BOD mg/L (Maks. 12)</label>
+        <input id="lf-bod" type="number" step="0.1" min="0" value="6.8" required>
+      </div>
+      <div class="field">
+        <label for="lf-cod">COD mg/L (Maks. 80)</label>
+        <input id="lf-cod" type="number" step="0.5" min="0" value="26.0" required>
+      </div>
+      <div class="field">
+        <label for="lf-tss">TSS mg/L (Maks. 30)</label>
+        <input id="lf-tss" type="number" step="0.5" min="0" value="12.0" required>
+      </div>
+      <div class="field">
+        <label for="lf-fecal">Fecal Coliform MPN/100mL (Maks. 200)</label>
+        <input id="lf-fecal" type="number" step="1" min="0" value="42" required>
+      </div>
+      <div class="field">
+        <label for="lf-chlorine">Sisa Klorin mg/L (Maks. 1,0)</label>
+        <input id="lf-chlorine" type="number" step="0.05" min="0" value="0.45" required>
+      </div>
+      <div class="field field-full">
+        <div id="lf-preview" class="lab-live-eval" role="status"></div>
+      </div>
+      <div class="field field-full">
+        <label for="lf-notes">Catatan Audit &amp; Rekomendasi</label>
+        <textarea id="lf-notes" rows="2" placeholder="Catatan hasil pengujian atau tindak lanjut jika ada nilai melebihi ambang."></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close-dialog="lab-dialog">Batal</button>
+      <button type="submit" class="btn btn-primary" id="lf-submit">Simpan Catatan Uji Lab</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- 7. Account Role Switcher & Demo Data Control Dialog -->
+<dialog id="account-dialog" closedby="any" aria-labelledby="acc-title">
+  <div class="modal-form">
+    <div class="pd-head">
+      <h2 id="acc-title">Peran Akun &amp; Kendali Demo</h2>
+      <button type="button" class="btn btn-ghost btn-sm" data-close-dialog="account-dialog">Tutup</button>
+    </div>
+    <div class="acc-current">
+      <span class="avatar" id="acc-cur-avatar" aria-hidden="true">HD</span>
+      <div>
+        <strong id="acc-cur-name">Hella Dwi Pratiwi</strong>
+        <p id="acc-cur-role" class="panel-sub">Pengelola Kawasan · pengelola@griyaharmoni.id</p>
+      </div>
+    </div>
+    <p class="acc-section-lbl">Ganti Peran Demo Sekali Klik</p>
+    <div class="acc-role-list" id="acc-role-list"></div>
+    <div class="modal-foot acc-foot">
+      <button type="button" class="btn btn-ghost" id="btn-reset-demo">Reset Data Demo</button>
+      <button type="button" class="btn btn-danger" id="btn-logout">Keluar ke Halaman Login</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- 8. Reusable Confirmation Dialog (LAST IN DOM ORDER FOR TOP-LAYER STACKING) -->
+<dialog id="confirm-dialog" closedby="any" aria-labelledby="cf-title" aria-describedby="cf-desc">
+  <form method="dialog" class="modal-form confirm-form">
+    <div class="pd-head">
+      <h2 id="cf-title">Konfirmasi Tindakan</h2>
+      <button type="submit" class="btn btn-ghost btn-sm" value="cancel">Tutup</button>
+    </div>
+    <p id="cf-desc" class="cf-desc"></p>
+    <div class="modal-foot">
+      <button type="submit" class="btn btn-ghost" id="cf-cancel" value="cancel" autofocus>Batal</button>
+      <button type="button" class="btn btn-danger" id="cf-ok">Konfirmasi</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "teras-dashboard",
+  "version": "1.0.0",
+  "description": "TERAS - Total Effluent Recycling & Aqua-Loop System",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "screenshot": "node capture.js"
+  },
+  "keywords": [
+    "teras",
+    "stp",
+    "water-recycling",
+    "iot",
+    "proptech",
+    "predictive-maintenance"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {},
+  "devDependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "playwright": "^1.65.1",
+    "qrcode": "^1.5.4",
+    "three": "^0.187.0"
+  }
+}
